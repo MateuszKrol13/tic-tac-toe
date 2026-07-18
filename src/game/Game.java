@@ -1,8 +1,12 @@
 package game;
 
+
+import java.util.Arrays;
+
 public class Game
 {
-    private final int[][] board = new int[3][3];
+    private final Board gameBoard = new Board();
+    private GameState currentState = GameState.IN_PROGRESS;
     private int currentPlayer = 1;
 
     // score containers
@@ -18,35 +22,30 @@ public class Game
     *   Getters *
     *   ======= */
 
-    public int[][] getBoard()
-    {
-        return this.board;
-    }
-
     /* ============== *
     *  Public methods *
     *  ============== */
 
-    public void makeMove(int row, int col)
+    public boolean makeMove(Move mv)
     {
-        if (this.board[col][row] != 0) throw new RuntimeException("Invalid move!");
+        if (!this.gameBoard.isMoveValid(mv)) return false;
 
-        this.board[col][row] = this.currentPlayer;
-        totalMoves += 1;
+        this.gameBoard.makeMove(mv, this.currentPlayer);
 
         // update scores
-        col_scores[col] += this.currentPlayer;
-        row_scores[row] = this.currentPlayer;
-
+        col_scores[mv.column] += this.currentPlayer;
+        row_scores[mv.row] += this.currentPlayer;
         /*
         * Absolute difference points to negative diagonal; 0-0 = 0, 1-1 = 0, 2-2 = 0
         * Sum points to positive diagonal; 2+0 = 2, 1+1 = 2, 0+2 = 2
         */
-        if (Math.abs(col-row) == 0) negDiagonal += this.currentPlayer;
-        if (col + row == 2) posDiagonal += this.currentPlayer;
+        if (Math.abs(mv.column-mv.row) == 0) negDiagonal += this.currentPlayer;
+        if (mv.column + mv.row == 2) posDiagonal += this.currentPlayer;
+        totalMoves += 1;
 
         // player finished move
         this.currentPlayer *= -1;
+        return true;
     }
 
     public GameState checkGameState()
@@ -86,14 +85,14 @@ public class Game
         String horizontalSep = "-".repeat(13);
 
         System.out.println(horizontalSep);
-        for (int[] row : board)
+        for (int[] col : gameBoard.getBoard())
         {
             String rowLine = "|";
-            for (int col : row)
+            for (int row : col)
             {
                 String cellChar;
-                if (col == 1) cellChar = "O";
-                else if (col == -1) cellChar = "X";
+                if (row == 1) cellChar = "O";
+                else if (row == -1) cellChar = "X";
                 else cellChar = " ";
                 rowLine += " " + cellChar + " ";
             }

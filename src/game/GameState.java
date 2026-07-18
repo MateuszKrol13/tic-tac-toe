@@ -8,5 +8,7 @@ public enum GameState {
     private final String stateMessage;
 
     GameState(String msg) { this.stateMessage = msg; }
+
+    @Override
     public String toString() { return this.stateMessage; }
 }
