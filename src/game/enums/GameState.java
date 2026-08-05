@@ -1,4 +1,4 @@
-package game;
+package game.enums;
 
 public enum GameState {
     WIN_P1("Player 1 Won!"),

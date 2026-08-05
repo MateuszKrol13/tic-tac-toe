@@ -1,30 +1,46 @@
 package game;
 
+import game.enums.Player;
+import java.util.Arrays;
+
 public class Board
 {
-    private final int[][] board = new int[3][3];
+    private static final int BOARD_SIZE = 3;
+    private final Player[][] board = new Player[BOARD_SIZE][BOARD_SIZE];
+
+    public Board()
+    {
+        for (Player[] row: board) { Arrays.fill(row, Player.NONE); }
+    }
 
     /*  ======= *
      *  Getters *
      *  ======= */
 
-    public int[][] getBoard()
+    public Player[][] getBoard()
     {
-        int[][] boardCopy = new int[this.board.length][this.board[0].length];
-        for (int i = 0; i < this.board.length; i++)
+        Player[][] boardCopy = new Player[BOARD_SIZE][BOARD_SIZE];
+        for (int i = 0; i < BOARD_SIZE; i++)
         {
-            boardCopy[i] = this.board[i].clone();
+            boardCopy[i] = Arrays.copyOf(board[i], board[i].length);
         }
         return boardCopy;
     }
 
+    /*  ============== *
+     *  Public Methods *
+     *  ============== */
+
     public boolean isMoveValid(Move mv)
     {
-        return this.board[mv.column][mv.row] == 0;
+        if (mv.column < 0 || mv.column >= BOARD_SIZE) { return false; }
+        if (mv.row < 0 || mv.row >= BOARD_SIZE) { return false; }
+
+        return this.board[mv.row][mv.column] == Player.NONE;
     }
 
-    public void makeMove(Move mv, int Player)
+    public void makeMove(Move mv, Player player)
     {
-        this.board[mv.column][mv.row] = Player;
+        this.board[mv.row][mv.column] = player;
     }
 }

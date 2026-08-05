@@ -1,6 +1,5 @@
 import game.Game;
-import game.GameState;
-import game.Move;
+import game.enums.GameState;
 import ui.ConsoleRenderer;
 
 
@@ -13,7 +12,8 @@ public class Main
         final Game ticTacToe = new Game();
         final ConsoleRenderer console = new ConsoleRenderer();
 
-        ticTacToe.printGame();
+        console.printGame(ticTacToe.getGameBoard());
+        console.printPlayerTurn(ticTacToe.getCurrentPlayer());
 
         GameState gameState = GameState.IN_PROGRESS;
         while (gameState == GameState.IN_PROGRESS)
@@ -22,7 +22,8 @@ public class Main
             while (!ticTacToe.makeMove(console.pickMove())) { console.invalidMoveMessage(); }
 
             // print board state after move
-            ticTacToe.printGame();
+            console.printGame(ticTacToe.getGameBoard());
+            console.printPlayerTurn(ticTacToe.getCurrentPlayer());
 
             // check if game finished -> update game state
             gameState = ticTacToe.checkGameState();
